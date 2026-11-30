@@ -513,29 +513,44 @@
 
     <script>
         // Entrada das secoes conforme o scroll, com tempo leve.
-        // Revela assim que qualquer parte da secao encosta na tela e volta a
-        // esconder quando sai, para a animacao repetir ao subir e descer.
+        // As secoes sao sempre visiveis; a animacao roda quando a secao entra na
+        // tela. Na carga inicial nada anima, para nao "piscar".
         (function () {
             var secoes = document.querySelectorAll('.anime-scroll');
             if (!secoes.length) return;
 
             document.documentElement.classList.add('anim-scroll-on');
 
-            function verificar() {
+            function verificar(animar) {
                 var altura = window.innerHeight || document.documentElement.clientHeight;
 
                 secoes.forEach(function (secao) {
                     var caixa = secao.getBoundingClientRect();
                     var aparecendo = caixa.top < altura * 0.95 && caixa.bottom > 0;
-                    secao.classList.toggle('visivel', aparecendo);
+
+                    if (!aparecendo) {
+                        secao.classList.remove('visivel', 'sem-animacao');
+                        return;
+                    }
+
+                    // Secao que ja esta visivel nao e tocada de novo: sem isso, um
+                    // scroll disparado logo apos o load (Firefox faz isso) tirava a
+                    // classe de "sem animacao" e reiniciava o efeito, piscando.
+                    if (secao.classList.contains('visivel')) return;
+
+                    if (animar) {
+                        secao.classList.add('visivel');
+                    } else {
+                        secao.classList.add('visivel', 'sem-animacao');
+                    }
                 });
             }
 
-            verificar();
-            window.addEventListener('scroll', verificar, { passive: true });
-            window.addEventListener('resize', verificar);
-            window.addEventListener('load', verificar);
-            window.addEventListener('hashchange', verificar);
+            verificar(false);
+            window.addEventListener('load', function () { verificar(false); });
+            window.addEventListener('scroll', function () { verificar(true); }, { passive: true });
+            window.addEventListener('resize', function () { verificar(true); });
+            window.addEventListener('hashchange', function () { verificar(false); });
         })();
     </script>
 </body>
