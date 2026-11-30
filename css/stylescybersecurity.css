@@ -932,25 +932,26 @@ h1 {
 }
 
 /* ---------- Entrada das secoes conforme o scroll (tempo leve) ---------- */
-/* A classe .anim-scroll-on e adicionada pelo JS no <html>; sem JS as secoes
-   ficam visiveis normalmente (progressive enhancement). */
-html.anim-scroll-on .anime-scroll {
-    opacity: 0;
-    transform: translateY(28px);
-    transition:
-        opacity 0.55s ease,
-        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+/* O estado normal e SEMPRE visivel: a animacao so existe quando o JS adiciona
+   .visivel na secao. Assim nenhum conteudo fica escondido se o gatilho falhar. */
+@keyframes secao-entra {
+    from {
+        opacity: 0;
+        transform: translateY(28px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
 }
 
 html.anim-scroll-on .anime-scroll.visivel {
-    opacity: 1;
-    transform: none;
+    animation: secao-entra 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
-    html.anim-scroll-on .anime-scroll {
-        opacity: 1;
-        transform: none;
-        transition: none;
+    html.anim-scroll-on .anime-scroll.visivel {
+        animation: none;
     }
 }
