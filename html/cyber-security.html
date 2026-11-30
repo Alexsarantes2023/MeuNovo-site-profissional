@@ -77,7 +77,7 @@
         </main>
 
         <!-- Sobre -->
-        <section id="sobre" class="sobre anime-scroll">
+        <section id="sobre" class="sobre">
         <h2 class="sobre-titulo">Sobre Mim</h2>
         <div class="sobre-caixa">
             <h2>Cyber Security</h2><br>
@@ -101,7 +101,7 @@
         </section>
 
         <!-- Certificações -->
-        <section id="certificacoes" class="projetos anime-scroll">
+        <section id="certificacoes" class="projetos">
         <h2 class="projetos-titulo">Certificações</h2>
         <div class="projetos-caixa">
 
@@ -204,7 +204,7 @@
         </section>
 
         <!-- Banner Hackers do Bem -->
-        <section class="content-hackers-bem anime-scroll">
+        <section class="content-hackers-bem">
         <div class="logo-hacker5">
             <div class="logo-hacker">
                 <img class="logo-hackerb5" src="../assets/images/img4/imgcy7.png" alt="logo" />
@@ -213,7 +213,7 @@
         </section>
 
         <!-- Meus Projetos -->
-        <section id="projetos" class="projetos anime-scroll">
+        <section id="projetos" class="projetos">
         <h2 class="projetos-titulo">Meus Projetos</h2>
         <div class="projetos-caixa">
 
@@ -358,7 +358,7 @@
         </section>
 
         <!-- Formulario Entre em Contato -->
-        <section id="contatos" class="contatos anime-scroll">
+        <section id="contatos" class="contatos">
         <h2 class="contatos-titulo">Entre em Contato</h2>
         <form class="formulario-contato" id="formulario" onsubmit="enviarWhats(event)">
             <div class="grupo-form">
@@ -510,66 +510,6 @@
     <script src="../js/mensagens2.js" defer></script>
     
     <script src="../js/script.js" defer></script>
-
-    <script>
-        // Entrada das secoes conforme o scroll, com tempo leve.
-        // As secoes sao sempre visiveis; a animacao roda quando a secao entra na
-        // tela. Na carga inicial nada anima, para nao "piscar".
-        (function () {
-            var secoes = document.querySelectorAll('.anime-scroll');
-            if (!secoes.length) return;
-
-            document.documentElement.classList.add('anim-scroll-on');
-
-            // A animacao so e liberada depois do load + um respiro. No Firefox um
-            // evento de scroll chega antes disso e, se animasse, a secao que ja
-            // estava na tela "piscava": aparecia, sumia e voltava.
-            var liberado = false;
-
-            function verificar(animar) {
-                var altura = window.innerHeight || document.documentElement.clientHeight;
-
-                secoes.forEach(function (secao) {
-                    var caixa = secao.getBoundingClientRect();
-                    var aparecendo = caixa.top < altura * 0.95 && caixa.bottom > 0;
-
-                    if (!aparecendo) {
-                        secao.classList.remove('visivel', 'sem-animacao');
-                        return;
-                    }
-
-                    // Secao ja visivel nao e tocada de novo.
-                    if (secao.classList.contains('visivel')) return;
-
-                    if (animar) {
-                        secao.classList.add('visivel');
-                    } else {
-                        secao.classList.add('visivel', 'sem-animacao');
-                    }
-                });
-            }
-
-            // Primeira marcacao: nada anima.
-            verificar(false);
-
-            window.addEventListener('load', function () {
-                verificar(false);
-                setTimeout(function () { liberado = true; }, 300);
-            });
-
-            window.addEventListener('scroll', function () {
-                verificar(liberado);
-            }, { passive: true });
-
-            window.addEventListener('resize', function () {
-                verificar(liberado);
-            });
-
-            window.addEventListener('hashchange', function () {
-                verificar(false);
-            });
-        })();
-    </script>
 </body>
 
 </html>

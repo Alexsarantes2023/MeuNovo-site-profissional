@@ -929,35 +929,3 @@ h1 {
 
 
 }
-
-/* ---------- Entrada das secoes conforme o scroll (tempo leve) ---------- */
-/* O estado normal e SEMPRE visivel: a animacao so existe quando o JS adiciona
-   .visivel na secao. Assim nenhum conteudo fica escondido se o gatilho falhar. */
-@keyframes secao-entra {
-    from {
-        opacity: 0;
-        transform: translateY(28px);
-    }
-
-    to {
-        opacity: 1;
-        transform: none;
-    }
-}
-
-html.anim-scroll-on .anime-scroll.visivel {
-    animation: secao-entra 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-/* Secao que ja estava na tela quando a pagina carregou: nao anima na entrada
-   inicial (evita o "pisca" de aparecer e sumir). Volta a animar quando sair
-   da tela e entrar de novo. */
-html.anim-scroll-on .anime-scroll.sem-animacao {
-    animation: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    html.anim-scroll-on .anime-scroll.visivel {
-        animation: none;
-    }
-}
