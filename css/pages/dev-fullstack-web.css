@@ -1,0 +1,222 @@
+/* ===== Variante visual: Dev Web Full Stack =====
+   Hero com o ecossistema completo: site (navegador), desktop (notebook) e
+   mobile (celulares), em camadas. Os mockups vem de css/pages/dev-mockups.css */
+
+.dev-eco {
+    position: relative;
+    width: 100%;
+    max-width: 470px;
+    margin: 0 auto;
+    aspect-ratio: 470 / 420;
+}
+
+.dev-eco::before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    top: 50%;
+    left: 52%;
+    width: 118%;
+    aspect-ratio: 1 / 1;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(124, 58, 237, 0.24), rgba(37, 99, 235, 0.12) 42%, transparent 70%);
+}
+
+/* 1. Site no navegador (fundo) */
+.eco-browser {
+    position: absolute;
+    z-index: 1;
+    top: 0;
+    left: 0;
+    width: 88%;
+    margin: 0;
+    border-radius: 12px;
+    background: #0b1119;
+    box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.14),
+        0 20px 45px rgba(0, 0, 0, 0.45);
+    overflow: hidden;
+}
+
+.eco-browser__topo {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.5rem 0.65rem;
+    background: rgba(255, 255, 255, 0.07);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.eco-browser__topo span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #ff5f57;
+}
+
+.eco-browser__topo span:nth-child(2) {
+    background: #febc2e;
+}
+
+.eco-browser__topo span:nth-child(3) {
+    background: #28c840;
+}
+
+.eco-browser__topo em {
+    margin-left: 0.35rem;
+    padding: 0.12rem 0.5rem;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.35);
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 0.58rem;
+    font-style: normal;
+    white-space: nowrap;
+}
+
+.eco-browser img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1350 / 636;
+    object-fit: cover;
+    background: #0b0716;
+}
+
+/* 2. Desktop na frente */
+.eco-laptop {
+    position: absolute;
+    z-index: 2;
+    top: 40%;
+    left: 2%;
+    width: 80%;
+    margin: 0;
+}
+
+/* 3. Celulares no canto direito */
+.eco-phones {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+}
+
+.eco-phones .dev-device {
+    position: absolute;
+}
+
+.eco-device--frente {
+    right: 0;
+    bottom: 0;
+    width: 24%;
+    z-index: 2;
+}
+
+.eco-device--tras {
+    right: 20%;
+    bottom: 3%;
+    width: 20%;
+    transform: rotate(-4deg);
+    z-index: 1;
+}
+
+/* ---------- Destaque do ecossistema ---------- */
+.eco-legenda {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    margin: 1.3rem 0 0;
+}
+
+.eco-legenda span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.3rem 0.62rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.04);
+    color: rgba(255, 255, 255, 0.68);
+    font-size: 0.68rem;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.eco-legenda span i {
+    color: #a78bfa;
+    font-size: 0.66rem;
+}
+
+.eco-legenda .eco-legenda__tag {
+    border-color: rgba(167, 139, 250, 0.5);
+    background: rgba(124, 58, 237, 0.18);
+    color: #e9d5ff;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+/* ---------- Entrada em cascata conforme a secao aparece ---------- */
+.dev-hero-visual .eco-browser,
+.dev-hero-visual .eco-laptop,
+.dev-hero-visual .eco-phones .dev-device__corpo {
+    transition:
+        transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 0.65s ease;
+}
+
+.dev-hero-visual.animar-dev .eco-browser {
+    opacity: 0;
+    transform: translateY(-16px) scale(0.975);
+}
+
+.dev-hero-visual.animar-dev .eco-laptop {
+    opacity: 0;
+    transform: translateY(26px) scale(0.965);
+}
+
+.dev-hero-visual.animar-dev .eco-phones .dev-device__corpo {
+    opacity: 0;
+    transform: translateY(22px) scale(0.9);
+}
+
+.dev-hero-visual.animar-dev.visivel .eco-browser,
+.dev-hero-visual.animar-dev.visivel .eco-laptop,
+.dev-hero-visual.animar-dev.visivel .eco-phones .dev-device__corpo {
+    opacity: 1;
+    transform: none;
+}
+
+.dev-hero-visual.animar-dev.visivel .eco-browser {
+    transition-delay: 0s;
+}
+
+.dev-hero-visual.animar-dev.visivel .eco-laptop {
+    transition-delay: 0.16s;
+}
+
+.dev-hero-visual.animar-dev.visivel .eco-device--tras .dev-device__corpo {
+    transition-delay: 0.32s;
+}
+
+.dev-hero-visual.animar-dev.visivel .eco-device--frente .dev-device__corpo {
+    transition-delay: 0.42s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .dev-hero-visual.animar-dev .eco-browser,
+    .dev-hero-visual.animar-dev .eco-laptop,
+    .dev-hero-visual.animar-dev .eco-phones .dev-device__corpo {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+@media (max-width: 600px) {
+    .dev-eco {
+        max-width: 420px;
+    }
+}

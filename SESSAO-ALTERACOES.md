@@ -267,6 +267,41 @@ segundo script morria com `SyntaxError: Identifier 'db' has already been declare
 
 ---
 
+## 17. Hero da página Full Stack: ecossistema web + desktop + mobile
+
+**Arquivos:** `html/dev-web-fullstack.html`, `css/pages/dev-fullstack-web.css`,
+`css/pages/dev-mockups.css`, `css/pages/dev-web.css`
+
+- O cartão de código (`dev-code-card`) saiu do hero e no lugar entrou uma
+  composição em camadas, mostrando o ecossistema completo:
+  1. **site** — janela de navegador com `meu-site.png` e a URL `alexarantes.com.br`
+  2. **desktop** — notebook com o app desktop Auto Click na frente do navegador
+  3. **mobile** — os dois celulares (apps Alex Arantes e Ministério) no canto direito
+- Palco `.dev-eco` com `aspect-ratio: 470 / 420` e filhos posicionados em `%`, então
+  a composição escala junto com a coluna.
+- Destaque **"Ecossistema completo"** abaixo da imagem, com selos Web, Desktop e
+  Mobile (`.eco-legenda`).
+- Entrada em cascata quando a seção aparece: navegador → notebook → celular do
+  Ministério → celular do Alex; respeita `prefers-reduced-motion`.
+- Os mockups de notebook e celular saíram de `css/pages/dev-desktop-web.css` para
+  o novo `css/pages/dev-mockups.css`, compartilhado pelas duas páginas dev. O
+  `dev-desktop-web.css` ficou só com a composição/hero da página mobile.
+- Removido de `css/pages/dev-web.css` o bloco `.dev-code-*`, que ficou sem uso.
+
+## 18. Card "Otimize" de volta ao portfólio
+
+**Arquivos:** `html/cyber-security.html`, `css/stylescybersecurity.css`,
+`assets/images/img-cybersecurity/otimize-site.png`
+
+- A imagem `otimize-site.png` foi recuperada do histórico do Git (havia sido
+  removida na troca da imagem do Agendamento de Viagens).
+- Novo card ao final de "Meus Projetos": **Otimize - Bot de Atendimento WhatsApp**,
+  com a landing page do projeto.
+- Como o projeto ainda não tem URL publicada, o card é um `<div>` (sem link) com a
+  classe `.projetos-card--sem-link`, que mantém o cursor padrão em vez de pointer.
+
+---
+
 ## Estado do repositório ao final da sessão
 
 - Branch `main` sincronizada com `origin/main`.

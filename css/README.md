@@ -20,8 +20,10 @@ css/
 |-- mensagens.css             # Componente de lista de mensagens (index + home)
 |-- pages/
 |   |-- beneficios.css        # Carrossel da seção "Benefícios" (antigo styles2.css)
-|   |-- dev-web.css           # Layout compartilhado das paginas dev-* (carregado pelas duas)
-|   |-- dev-desktop-web.css   # Mockups de celular/notebook, secao de apps e ajustes de dev-desktop-mobile
+|   |-- dev-web.css           # Layout compartilhado das paginas dev-*
+|   |-- dev-mockups.css       # Mockups de notebook e celular (reuso das duas paginas dev)
+|   |-- dev-desktop-web.css   # Composicao do hero e secao de apps de dev-desktop-mobile
+|   |-- dev-fullstack-web.css # Hero com o ecossistema (site + desktop + mobile) de dev-web-fullstack
 |   |-- dev.css               # Legado: nao e carregado por nenhuma pagina
 |   |-- dev-desktop.css       # Legado: nao e carregado por nenhuma pagina
 |   |-- lgpd.css              # Termos de uso/LGPD (antigo styles4.css + base que vinha de index_login.css)
@@ -36,8 +38,8 @@ css/
 |---|---|
 | `index.html` | `style.css`, `pages/beneficios.css`, `components.css`, `stylescybersecurity.css`, `usuarioPosts.css`, `mensagens.css` |
 | `html/cyber-security.html` | `usuarioPosts.css`, `stylescybersecurity.css` |
-| `html/dev-web-fullstack.html` | `style.css`, `usuarioPosts.css`, `stylescybersecurity.css`, `pages/dev-web.css` |
-| `html/dev-desktop-mobile.html` | `style.css`, `usuarioPosts.css`, `stylescybersecurity.css`, `pages/dev-web.css`, `pages/dev-desktop-web.css` |
+| `html/dev-web-fullstack.html` | `style.css`, `usuarioPosts.css`, `stylescybersecurity.css`, `pages/dev-web.css`, `pages/dev-mockups.css`, `pages/dev-fullstack-web.css` |
+| `html/dev-desktop-mobile.html` | `style.css`, `usuarioPosts.css`, `stylescybersecurity.css`, `pages/dev-web.css`, `pages/dev-mockups.css`, `pages/dev-desktop-web.css` |
 | `html/lei_geral_lgpd.html` | `style.css`, `components.css`, `pages/lgpd.css`, `stylescybersecurity.css` |
 | `html/login.html` | `stylescybersecurity.css`, `pages/login.css` |
 | `html/pages/home/home.html` | `global.css`, `pages/home/home.css`, `mensagens.css` |
