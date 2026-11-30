@@ -521,6 +521,11 @@
 
             document.documentElement.classList.add('anim-scroll-on');
 
+            // A animacao so e liberada depois do load + um respiro. No Firefox um
+            // evento de scroll chega antes disso e, se animasse, a secao que ja
+            // estava na tela "piscava": aparecia, sumia e voltava.
+            var liberado = false;
+
             function verificar(animar) {
                 var altura = window.innerHeight || document.documentElement.clientHeight;
 
@@ -533,9 +538,7 @@
                         return;
                     }
 
-                    // Secao que ja esta visivel nao e tocada de novo: sem isso, um
-                    // scroll disparado logo apos o load (Firefox faz isso) tirava a
-                    // classe de "sem animacao" e reiniciava o efeito, piscando.
+                    // Secao ja visivel nao e tocada de novo.
                     if (secao.classList.contains('visivel')) return;
 
                     if (animar) {
@@ -546,11 +549,25 @@
                 });
             }
 
+            // Primeira marcacao: nada anima.
             verificar(false);
-            window.addEventListener('load', function () { verificar(false); });
-            window.addEventListener('scroll', function () { verificar(true); }, { passive: true });
-            window.addEventListener('resize', function () { verificar(true); });
-            window.addEventListener('hashchange', function () { verificar(false); });
+
+            window.addEventListener('load', function () {
+                verificar(false);
+                setTimeout(function () { liberado = true; }, 300);
+            });
+
+            window.addEventListener('scroll', function () {
+                verificar(liberado);
+            }, { passive: true });
+
+            window.addEventListener('resize', function () {
+                verificar(liberado);
+            });
+
+            window.addEventListener('hashchange', function () {
+                verificar(false);
+            });
         })();
     </script>
 </body>
