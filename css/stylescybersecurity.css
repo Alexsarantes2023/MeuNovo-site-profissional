@@ -930,3 +930,27 @@ h1 {
 
 
 }
+
+/* ---------- Entrada das secoes conforme o scroll (tempo leve) ---------- */
+/* A classe .anim-scroll-on e adicionada pelo JS no <html>; sem JS as secoes
+   ficam visiveis normalmente (progressive enhancement). */
+html.anim-scroll-on .anime-scroll {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+        opacity 0.55s ease,
+        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.anim-scroll-on .anime-scroll.visivel {
+    opacity: 1;
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html.anim-scroll-on .anime-scroll {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
