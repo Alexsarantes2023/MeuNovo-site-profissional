@@ -239,6 +239,34 @@ segundo script morria com `SyntaxError: Identifier 'db' has already been declare
 
 ---
 
+## 16. Portfólio (cyber-security): Agendamento de Viagens e apps Android
+
+**Arquivo:** `html/cyber-security.html`, `css/stylescybersecurity.css`,
+`assets/images/img-cybersecurity/`
+
+- O card "Agendamento de Viagens" usava o placeholder `otimize-site.png`. Passou a
+  usar `agendamento-viagens.jpg` (1200×604, 128 KB), captura real de
+  `agendamento-viagens.vercel.app`; o placeholder foi removido por não ser mais
+  referenciado.
+- O link do card aponta para `https://agendamento-viagens.vercel.app/` com
+  `target="_blank"` e `rel="noopener noreferrer"` (abre em nova aba, sem perder o
+  portfólio).
+- Dois cards novos ao final de "Meus Projetos", um por app Android, cada um com
+  **uma** tela do projeto (a primeira de cada app na página
+  `html/dev-desktop-mobile.html`):
+  - **App Android - Alex Arantes** → `app-android-alex.jpg`
+  - **App Android - Ministério We Are The Church** → `app-android-ministerio.jpg`
+- As duas capas foram compostas (1200×670) a partir das telas em
+  `app-alex-home.jpg` e `app-igreja-inicio.jpg`: fundo em gradiente escuro,
+  brilho suave (ciano e verde) e o celular centralizado com cantos arredondados,
+  no mesmo formato do recorte de `200px` usado por `.projetos-imagem`.
+- Ambos os cards apontam para `./dev-desktop-mobile.html#apps`, onde estão todas
+  as telas e os botões de download dos APKs.
+- `.projetos-caixa > a` e `.projetos-card` receberam `height: 100%` para os cards
+  da mesma linha terminarem alinhados.
+
+---
+
 ## Estado do repositório ao final da sessão
 
 - Branch `main` sincronizada com `origin/main`.
