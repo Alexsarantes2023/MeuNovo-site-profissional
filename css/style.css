@@ -274,14 +274,17 @@ section {
     }
     section .list .item .car-img {
         position: absolute;
-        top: 100px;
-        transform: translateX(-60%);
-        width: 90px;
-        left: 3rem;
+        top: 70px;
+        left: 0;
+        right: 0;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        transform: none;
     }
     section .list .item .car-img img {
-        width: 22rem;
-        height: 22rem;
+        width: 18rem;
+        height: 18rem;
         transform: rotate(-30deg);
         border-radius: 50%;
         filter: brightness(0.4);
