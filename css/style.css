@@ -274,17 +274,18 @@ section {
     }
     section .list .item .car-img {
         position: absolute;
-        top: 70px;
-        left: 0;
-        right: 0;
-        width: 100%;
+        top: 100px;
+        /* centraliza em relacao a tela, nao ao carrossel (que tem 40px de folga) */
+        left: 50%;
+        margin-left: -50vw;
+        width: 100vw;
         display: flex;
         justify-content: center;
         transform: none;
     }
     section .list .item .car-img img {
-        width: 18rem;
-        height: 18rem;
+        width: min(22rem, 92vw);
+        height: min(22rem, 92vw);
         transform: rotate(-30deg);
         border-radius: 50%;
         filter: brightness(0.4);
