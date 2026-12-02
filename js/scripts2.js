@@ -54,6 +54,7 @@
         }, 3000);
 
         ajustarThumbMobile();
+        observarConteudo();
     }
 
     // No mobile a secao ocupa 100vh e os quadros ficavam presos no rodape,
@@ -98,9 +99,45 @@
         container2.style.height = Math.max(alturaFinal, 360) + 'px';
     }
 
+    // Encurta a secao e mantem a faixa logo abaixo do texto, mesmo quando o
+    // texto reflowa depois (fonte, giro de tela, tela estreita).
+    let reajusteAgendado = false;
+    let observadorConteudo = null;
+
+    function agendarAjuste() {
+        if (reajusteAgendado) return;
+        reajusteAgendado = true;
+        requestAnimationFrame(function () {
+            reajusteAgendado = false;
+            ajustarThumbMobile();
+        });
+    }
+
+    function observarConteudo() {
+        if (!('ResizeObserver' in window)) return;
+
+        const slide = document.querySelector('.list2 .list-item');
+        const conteudo = slide ? slide.querySelector('.content2') : null;
+        if (!conteudo) return;
+
+        if (observadorConteudo) observadorConteudo.disconnect();
+        observadorConteudo = new ResizeObserver(agendarAjuste);
+        observadorConteudo.observe(conteudo);
+    }
+
     window.addEventListener('load', ajustarThumbMobile);
     window.addEventListener('resize', ajustarThumbMobile);
-    setTimeout(ajustarThumbMobile, 300);
+    window.addEventListener('orientationchange', agendarAjuste);
+
+    if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(agendarAjuste);
+    }
+
+    [400, 1000, 2000].forEach(function (atraso) {
+        setTimeout(agendarAjuste, atraso);
+    });
+
+    observarConteudo();
 
     // Inicia o carrossel automatico assim que o script carrega
     iniciarAutoplay();

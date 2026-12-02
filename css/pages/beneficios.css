@@ -659,3 +659,11 @@
         margin: 0.75rem auto 0.6rem;
     }
 }
+/* No mobile a faixa de quadros e posicionada por JS (js/scripts2.js); a animacao
+   de translate sobrescrevia o transform usado para encaixar/encolher a faixa. */
+@media only screen and (max-width: 710px) {
+    .container2.next2 .thumb,
+    .container2.back2 .thumb {
+        animation: none;
+    }
+}
