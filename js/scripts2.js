@@ -75,19 +75,26 @@
             return;
         }
 
-        const slide = document.querySelector('.list2 .list-item');
-        const conteudo = slide ? slide.querySelector('.content2') : null;
-        if (!conteudo) return;
+        // Usa o slide MAIS ALTO (o Red Team tem o texto maior). Assim a faixa
+        // nunca cobre o botao de nenhum slide e nao fica pulando de posicao.
+        const slides = document.querySelectorAll('.list2 .list-item');
+        let fimDoTexto = 0;
+
+        slides.forEach(function (slide) {
+            const conteudo = slide.querySelector('.content2');
+            if (!conteudo) return;
+            const fim = conteudo.offsetTop + conteudo.offsetHeight;
+            if (fim > fimDoTexto) fimDoTexto = fim;
+        });
+
+        if (!fimDoTexto) return;
 
         const caixa = container2.getBoundingClientRect();
-        const fimDoTexto = conteudo.getBoundingClientRect().bottom - caixa.top;
         const alturaQuadros = thumb.offsetHeight || 165;
         const espacoLivre = caixa.height - fimDoTexto - 24;
 
-        // Se o texto for longo (slide Red Team, por exemplo) a faixa encolhe
-        // em vez de subir e cobrir o botao.
         const escala = Math.max(0.65, Math.min(1, espacoLivre / alturaQuadros));
-        const topo = Math.max(Math.round(fimDoTexto + 12), 0);
+        const topo = Math.max(Math.round(fimDoTexto + 16), 0);
 
         thumb.style.bottom = 'auto';
         thumb.style.top = topo + 'px';
@@ -116,13 +123,14 @@
     function observarConteudo() {
         if (!('ResizeObserver' in window)) return;
 
-        const slide = document.querySelector('.list2 .list-item');
-        const conteudo = slide ? slide.querySelector('.content2') : null;
-        if (!conteudo) return;
+        const conteudos = document.querySelectorAll('.list2 .list-item .content2');
+        if (!conteudos.length) return;
 
         if (observadorConteudo) observadorConteudo.disconnect();
         observadorConteudo = new ResizeObserver(agendarAjuste);
-        observadorConteudo.observe(conteudo);
+        conteudos.forEach(function (conteudo) {
+            observadorConteudo.observe(conteudo);
+        });
     }
 
     window.addEventListener('load', ajustarThumbMobile);
