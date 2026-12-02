@@ -62,9 +62,15 @@
     function ajustarThumbMobile() {
         if (!thumb || !container2) return;
 
-        if (!window.matchMedia('(max-width: 710px)').matches) {
+        const mobile = window.matchMedia('(max-width: 710px)').matches;
+
+        // volta ao 100vh para medir com a folga original
+        container2.style.height = '';
+
+        if (!mobile) {
             thumb.style.top = '';
             thumb.style.bottom = '';
+            thumb.style.transform = '';
             return;
         }
 
@@ -74,11 +80,22 @@
 
         const caixa = container2.getBoundingClientRect();
         const fimDoTexto = conteudo.getBoundingClientRect().bottom - caixa.top;
-        const limite = caixa.height - thumb.offsetHeight - 16;
-        const topo = Math.min(Math.max(fimDoTexto + 12, 0), Math.max(limite, 0));
+        const alturaQuadros = thumb.offsetHeight || 165;
+        const espacoLivre = caixa.height - fimDoTexto - 24;
+
+        // Se o texto for longo (slide Red Team, por exemplo) a faixa encolhe
+        // em vez de subir e cobrir o botao.
+        const escala = Math.max(0.65, Math.min(1, espacoLivre / alturaQuadros));
+        const topo = Math.max(Math.round(fimDoTexto + 12), 0);
 
         thumb.style.bottom = 'auto';
-        thumb.style.top = Math.round(topo) + 'px';
+        thumb.style.top = topo + 'px';
+        thumb.style.transformOrigin = 'left top';
+        thumb.style.transform = escala < 1 ? 'scale(' + escala.toFixed(3) + ')' : '';
+
+        // Encurta a secao para o espaco vazio embaixo dos quadros desaparecer.
+        const alturaFinal = Math.round(topo + alturaQuadros * escala + 20);
+        container2.style.height = Math.max(alturaFinal, 360) + 'px';
     }
 
     window.addEventListener('load', ajustarThumbMobile);
