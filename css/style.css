@@ -302,9 +302,12 @@ section {
         height: 86%;
         display: flex;
         right: 55px;
-        top: 55px;
+        /* 96px = 40 do margin do .list + altura do cabecalho fixo, para o texto
+           nunca comecar atras da barra dourada */
+        top: 96px;
         flex-direction: column;
-        justify-content: center;
+        justify-content: flex-start;
+        padding-top: 6px;
         align-items: end;
         gap: 12px;
     }
@@ -390,5 +393,13 @@ section {
     .arrows button {
         width: 120px;
         height: 120px;
+    }
+}
+
+/* Telas bem estreitas: o texto do carrossel passa dos indicadores, entao a
+   secao ganha um pouco mais de altura (os indicadores ficam em 80%). */
+@media only screen and (max-width: 380px) {
+    section.container#init-id {
+        height: 780px;
     }
 }
