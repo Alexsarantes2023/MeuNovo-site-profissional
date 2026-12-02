@@ -275,8 +275,9 @@ section {
     section .list .item .car-img {
         position: absolute;
         top: 100px;
-        /* centraliza em relacao a tela, nao ao carrossel (que tem 40px de folga) */
-        left: 50%;
+        /* o .list fica centralizado (margin auto) + 40px de left, entao o item
+           comeca em 15vw + 40px; esta conta devolve o centro da tela */
+        left: calc(35vw - 40px);
         margin-left: -50vw;
         width: 100vw;
         display: flex;
